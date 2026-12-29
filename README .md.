@@ -1,0 +1,245 @@
+Autonomous Obstacle-Avoidance Rover Using Arduino Uno
+
+Project Overview
+
+The Autonomous Obstacle-Avoidance Rover is an Arduino-based mobile robotic system designed to navigate its surroundings independently while detecting and avoiding obstacles in its path.
+
+The project uses an Arduino Uno as its main control unit, an HC-SR04 ultrasonic sensor for distance measurement, an SG90 servo motor for sensor positioning, and an L298N motor driver to control two DC motors.
+
+The rover operates by continuously monitoring its surroundings. When an obstacle is detected in front of it, the system stops, reverses slightly, and uses the servo-mounted ultrasonic sensor to examine alternative directions. It prioritizes checking the left side before checking the right and selects an available path to continue navigating.
+
+The project demonstrates the practical application of embedded systems, sensor integration, motor control, and autonomous decision-making in mobile robotics.
+
+Project Objectives
+
+The primary objectives of this project are to:
+
+- Design and construct a functional autonomous mobile robotic system.
+- Implement obstacle detection using ultrasonic distance measurement.
+- Develop an autonomous navigation algorithm using Arduino programming.
+- Integrate sensors, actuators, and motor drivers into a single embedded system.
+- Demonstrate how a mobile robot can make basic navigation decisions without continuous human intervention.
+- Apply practical knowledge of electronics, programming, and mechatronics engineering.
+
+Key Features
+
+- Autonomous Movement: The rover begins moving forward when powered on.
+- Obstacle Detection: Uses an HC-SR04 ultrasonic sensor to measure the distance between the rover and nearby objects.
+- Servo-Based Scanning: An SG90 servo motor positions the ultrasonic sensor to inspect different directions.
+- Intelligent Path Selection: Checks the left direction first and checks the right when the left path is blocked.
+- Automatic Motor Control: Uses an L298N motor driver to control two DC motors.
+- Obstacle Recovery: Stops and reverses slightly when an obstacle is detected.
+- Continuous Navigation: Repeats the detection and decision-making process while operating.
+
+Hardware Components
+
+The following components were used in building the rover:
+
+S/N| Component| Quantity| Function
+1| Arduino Uno| 1| Main microcontroller and control unit
+2| L298N Motor Driver Module| 1| Controls the direction and speed of the DC motors
+3| HC-SR04 Ultrasonic Sensor| 1| Measures the distance to obstacles
+4| SG90 Servo Motor| 1| Positions the ultrasonic sensor for scanning
+5| DC Geared Motors| 2| Provide movement for the rover
+6| Robot Chassis| 1| Mechanical frame supporting the components
+7| Lithium Batteries| 2| Provide electrical power
+8| Connecting Wires| As required| Establish electrical connections
+9| Wheels| 2| Provide mobility
+
+Software and Development Tools
+
+- Arduino IDE: Used to write, compile, and upload the control program.
+- Arduino C/C++: Used to program the microcontroller.
+- Embedded Systems Programming: Implemented to coordinate sensor readings, motor movements, and navigation decisions.
+
+System Architecture
+
+The rover operates through the integration of three major functional units:
+
+1. Input Unit
+
+The HC-SR04 ultrasonic sensor detects obstacles by transmitting ultrasonic waves and measuring the time taken for the reflected waves to return.
+
+The sensor provides distance information to the Arduino Uno.
+
+2. Processing and Control Unit
+
+The Arduino Uno acts as the brain of the system.
+
+It processes the distance measurements, executes the obstacle-avoidance algorithm, and determines the appropriate movement based on the available paths.
+
+3. Output and Actuation Unit
+
+The output section consists of:
+
+- L298N motor driver.
+- Two DC geared motors.
+- SG90 servo motor.
+
+The Arduino sends control signals to these components to execute the required movements and sensor-scanning operations.
+
+Working Principle
+
+The rover follows a sensor-based reactive navigation approach.
+
+Its operation is divided into the following stages:
+
+Stage 1: Initial Movement
+
+When the rover is powered on, the Arduino initializes the connected components and commands the two DC motors to move the rover forward.
+
+Stage 2: Obstacle Detection
+
+The ultrasonic sensor continuously measures the distance in front of the rover.
+
+When an obstacle is detected within the programmed detection distance, the Arduino commands the motors to stop.
+
+Stage 3: Reverse Movement
+
+The rover reverses slightly to create additional clearance between itself and the detected obstacle.
+
+Stage 4: Left-Side Scanning
+
+The SG90 servo positions the ultrasonic sensor towards the left direction.
+
+The Arduino measures the distance in that direction to determine whether the path is clear.
+
+- If the left path is clear, the rover turns left and continues moving.
+- If the left path is blocked, the system proceeds to inspect the right direction.
+
+Stage 5: Right-Side Scanning
+
+The servo positions the ultrasonic sensor towards the right direction.
+
+- If the right path is clear, the rover turns right and continues moving.
+- If the right path is also blocked, the rover executes a recovery manoeuvre to move away from the obstructed area before resuming navigation.
+
+Stage 6: Continuous Navigation
+
+The rover resumes forward movement and continuously repeats the obstacle-detection and avoidance process.
+
+Navigation Algorithm
+
+The basic decision-making sequence is:
+
+1. Start the system.
+2. Initialize the ultrasonic sensor, servo motor, and motor driver.
+3. Move forward.
+4. Measure the front distance.
+5. If the front path is clear, continue moving forward.
+6. If an obstacle is detected:
+   - Stop the motors.
+   - Reverse slightly.
+   - Scan the left direction.
+7. If the left direction is clear, turn left.
+8. Otherwise, scan the right direction.
+9. If the right direction is clear, turn right.
+10. If all three directions are blocked, execute a recovery manoeuvre and attempt to find an alternative path.
+11. Repeat the process.
+
+Circuit Connections
+
+The system consists of the following electrical interfaces:
+
+Component| Connection to Arduino / System
+HC-SR04| Trig and Echo pins connected to assigned Arduino digital pins
+SG90 Servo| Signal wire connected to an assigned Arduino digital pin
+L298N| Input control pins connected to assigned Arduino digital pins
+DC Motors| Connected to the L298N motor output terminals
+Battery Supply| Connected to the appropriate motor-driver power input
+Ground| Common ground established between the Arduino and motor-driver control circuit
+
+Note: The exact Arduino pin assignments should correspond to those defined in the project's Arduino sketch.
+
+Power Supply Considerations
+
+The rover uses two lithium batteries connected in series.
+
+The motor supply and Arduino/servo supply must remain within their respective voltage and current ratings. Never connect the battery pack directly to the Arduino 5V pin or the servo's 5V supply input.
+
+A suitable regulated supply should be used where required, with a common ground between the control and motor-driver circuits.
+
+Installation and Setup
+
+To replicate or modify this project:
+
+1. Download and install the Arduino IDE.
+2. Clone or download this repository.
+3. Open the Arduino sketch in the Arduino IDE.
+4. Connect the Arduino Uno to your computer using a USB cable.
+5. Select Arduino Uno under Tools → Board.
+6. Select the correct communication port under Tools → Port.
+7. Verify the pin assignments and power connections.
+8. Compile and upload the program to the Arduino Uno.
+9. Disconnect the USB cable if using the standalone battery supply.
+10. Power the rover and test its obstacle-avoidance behaviour in a clear environment.
+
+The Arduino Servo library is required if the sketch uses "Servo.h".
+
+Testing and Calibration
+
+The following functions should be tested independently and together:
+
+Test| Expected Result
+Arduino Initialization| Microcontroller starts and initializes connected components
+Ultrasonic Sensor| Correctly measures the distance to nearby obstacles
+Servo Motor| Rotates the sensor towards the required scanning directions
+Forward Movement| Both motors drive the rover forward
+Reverse Movement| Both motors drive the rover backward
+Left and Right Turns| Rover changes direction as commanded
+Obstacle Detection| Rover stops when an obstacle is detected within the set threshold
+Navigation| Rover selects an available direction and continues moving
+
+Motor speed, turning duration, scanning angles, and obstacle-detection distance may require calibration depending on the mechanical construction and operating environment.
+
+Applications
+
+The concepts demonstrated in this project can be applied to:
+
+- Autonomous mobile robots.
+- Educational robotics and mechatronics training.
+- Basic warehouse navigation systems.
+- Autonomous inspection robots.
+- Industrial material-handling concepts.
+- Embedded control and automation systems.
+
+Limitations
+
+Although the rover demonstrates autonomous obstacle avoidance, it has some limitations:
+
+- It relies on ultrasonic distance measurements and may not detect every type of obstacle reliably.
+- It does not generate or maintain a map of its surroundings.
+- Its navigation decisions are based on predefined rules rather than advanced artificial intelligence.
+- Its performance depends on motor calibration, sensor positioning, battery condition, and the surrounding environment.
+- It is designed for basic obstacle avoidance rather than complex autonomous navigation.
+
+Future Improvements
+
+Possible improvements include:
+
+- Adding additional ultrasonic sensors for wider environmental coverage.
+- Integrating wheel encoders for more accurate movement and turning.
+- Implementing an ESP32 or another advanced microcontroller for additional processing capabilities.
+- Introducing Bluetooth or Wi-Fi remote monitoring.
+- Adding a rechargeable battery management system.
+- Implementing more advanced navigation algorithms.
+- Integrating mapping and localization capabilities.
+
+Project Significance
+
+This project provides practical experience in the integration of mechanical structures, electronic components, sensors, actuators, and embedded programming.
+
+It demonstrates how fundamental mechatronics engineering principles can be applied to develop a mobile robotic system capable of sensing its environment, making basic decisions, and performing autonomous movements.
+
+Author
+
+Developed as a practical Mechatronics Engineering project.
+
+Project: Autonomous Obstacle-Avoidance Rover
+Microcontroller: Arduino Uno
+Programming Language: Arduino C/C++
+Category: Embedded Systems | Robotics | Mechatronics Engineering
+
+---
+
+This project was designed, assembled, programmed, and tested as a practical demonstration of autonomous mobile robotics.
